@@ -70,6 +70,75 @@ For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
 
+
+## Project Architecture
+
+This application follows Clean Architecture principles to maintain separation of concerns, scalability, testability, and maintainability.
+
+### Architecture Layers
+
+**1. Presentation Layer**
+- Built using Flutter widgets.
+- Uses Cubit for state management.
+- Handles UI states such as loading, success, and error.
+- Communicates with domain use cases.
+
+**2. Domain Layer**
+- Contains core business logic.
+- Defines application entities.
+- Defines abstract repository contracts.
+- Contains use cases for location tracking and synchronization.
+- Independent of external frameworks and data sources.
+
+**3. Data Layer**
+- Implements domain repository contracts.
+- Handles GPS location data collection.
+- Manages local SQLite persistence.
+- Handles remote API communication.
+- Manages synchronization and retry mechanisms.
+- Maps data models to domain entities.
+
+### State Management
+
+Cubit is used for predictable and manageable state transitions.
+
+The UI reacts to Cubit states instead of directly handling business logic.
+
+### Local Database
+
+SQLite is used for local persistence.
+
+Location records are stored locally to support offline usage and prevent data loss when network connectivity is unavailable.
+
+### Offline-First Synchronization
+
+The application follows this workflow:
+
+1. Capture driver location coordinates.
+2. Store location records in the local database.
+3. Check network connectivity.
+4. Synchronize pending records with the remote API.
+5. Update synchronization status after successful uploads.
+6. Retry failed synchronization operations.
+7. Prevent duplicate uploads using record identification and synchronization status.
+
+### Error Handling
+
+- Handles location permission errors.
+- Handles network connectivity failures.
+- Preserves unsynchronized location records.
+- Supports retry mechanisms for failed uploads.
+
+### Design Decisions
+
+- Clean Architecture provides separation of concerns.
+- Cubit provides predictable state management.
+- SQLite enables offline-first functionality.
+- Repository Pattern separates business logic from data sources.
+- Use Cases encapsulate individual business operations.
+- Dependency separation improves testability and maintainability.
+
+
 ## Background GPS Tracking
 
 Background GPS tracking is not implemented yet. The current location stream
