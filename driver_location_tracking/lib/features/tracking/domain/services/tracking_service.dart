@@ -9,12 +9,10 @@ import '../usecases/capture_location.dart';
 /// Owns the location subscription between "start" and "stop".
 class TrackingService {
   TrackingService({
-    required Map<LocationSourceType, LocationSource> sources,
+    required this._sources,
     required CaptureLocation captureLocation,
-    required void Function() onCaptured,
-  })  : _sources = sources,
-        _captureLocation = captureLocation,
-        _onCaptured = onCaptured;
+    required this._onCaptured,
+  })  : _captureLocation = captureLocation;
 
   final Map<LocationSourceType, LocationSource> _sources;
   final CaptureLocation _captureLocation;

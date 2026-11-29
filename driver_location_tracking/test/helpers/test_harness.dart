@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:driver_tracker/features/tracking/data/datasources/location_local_data_source.dart';
-import 'package:driver_tracker/features/tracking/data/datasources/mock_location_server.dart';
-import 'package:driver_tracker/features/tracking/data/datasources/rest_location_uploader.dart';
-import 'package:driver_tracker/features/tracking/data/repositories/location_repository_impl.dart';
-import 'package:driver_tracker/features/tracking/domain/entities/geo_point.dart';
-import 'package:driver_tracker/features/tracking/domain/repositories/connectivity_monitor.dart';
-import 'package:driver_tracker/features/tracking/domain/repositories/id_generator.dart';
-import 'package:driver_tracker/features/tracking/domain/services/retry_policy.dart';
-import 'package:driver_tracker/features/tracking/domain/usecases/capture_location.dart';
-import 'package:driver_tracker/features/tracking/domain/usecases/sync_pending_locations.dart';
+import 'package:driver_location_tracking/features/tracking/data/datasources/location_local_data_source.dart';
+import 'package:driver_location_tracking/features/tracking/data/datasources/mock_location_server.dart';
+import 'package:driver_location_tracking/features/tracking/data/datasources/rest_location_uploader.dart';
+import 'package:driver_location_tracking/features/tracking/data/repositories/location_repository_impl.dart';
+import 'package:driver_location_tracking/features/tracking/domain/entities/geo_point.dart';
+import 'package:driver_location_tracking/features/tracking/domain/repositories/connectivity_monitor.dart';
+import 'package:driver_location_tracking/features/tracking/domain/repositories/id_generator.dart';
+import 'package:driver_location_tracking/features/tracking/domain/services/retry_policy.dart';
+import 'package:driver_location_tracking/features/tracking/domain/usecases/capture_location.dart';
+import 'package:driver_location_tracking/features/tracking/domain/usecases/sync_pending_locations.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

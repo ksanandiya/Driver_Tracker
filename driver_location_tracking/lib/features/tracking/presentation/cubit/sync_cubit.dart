@@ -15,16 +15,12 @@ part 'sync_state.dart';
 
 class SyncCubit extends Cubit<SyncState> {
   SyncCubit({
-    required GetSyncOverview getOverview,
+    required this._getOverview,
     required RetryFailedLocations retryFailed,
-    required SyncCoordinator coordinator,
-    required ConnectivityMonitor connectivity,
-    required DemoControls demo,
-  })  : _getOverview = getOverview,
-        _retryFailed = retryFailed,
-        _coordinator = coordinator,
-        _connectivity = connectivity,
-        _demo = demo,
+    required this._coordinator,
+    required this._connectivity,
+    required this._demo,
+  })  : _retryFailed = retryFailed,
         super(const SyncState());
 
   final GetSyncOverview _getOverview;
@@ -58,7 +54,13 @@ class SyncCubit extends Cubit<SyncState> {
 
   void setForcedOffline(bool value) {
     _demo.setForcedOffline(value);
-    emit(state.copyWith(forcedOffline: value));
+    emit(
+      state.copyWith(
+        forcedOffline: value,
+        isOnline: value ? false : state.isOnline,
+      ),
+    );
+    if (!value) unawaited(_syncAfterOfflineOverride());
   }
 
   void setServerMode(ServerMode mode) {
@@ -81,6 +83,19 @@ class SyncCubit extends Cubit<SyncState> {
       );
     } catch (error) {
       if (!isClosed) emit(state.copyWith(error: 'Could not load data: $error'));
+    }
+  }
+
+  Future<void> _syncAfterOfflineOverride() async {
+    try {
+      final online = await _connectivity.isOnline;
+      if (isClosed) return;
+      emit(state.copyWith(isOnline: online));
+      if (online) await _coordinator.syncNow();
+    } catch (error) {
+      if (!isClosed) {
+        emit(state.copyWith(error: 'Could not check connectivity: $error'));
+      }
     }
   }
 

@@ -9,14 +9,11 @@ import '../usecases/sync_pending_locations.dart';
 /// new data is captured and when a scheduled retry becomes due.
 class SyncCoordinator {
   SyncCoordinator({
-    required LocationRepository repository,
+    required this._repository,
     required ConnectivityMonitor connectivity,
-    required SyncPendingLocations syncPending,
-    Clock clock = systemClock,
-  })  : _repository = repository,
-        _connectivity = connectivity,
-        _syncPending = syncPending,
-        _clock = clock;
+    required this._syncPending,
+    this._clock = systemClock,
+  })  : _connectivity = connectivity;
 
   final LocationRepository _repository;
   final ConnectivityMonitor _connectivity;
@@ -43,9 +40,10 @@ class SyncCoordinator {
     await syncNow();
   }
 
-  /// Ignores pending backoff delays. Used on start-up, reconnect, app resume
-  /// and manual "sync now".
+    /// Requeues failed records and ignores pending backoff delays. Used on
+    /// start-up, reconnect, app resume and manual "sync now".
   Future<void> syncNow() => _guard(() async {
+      await _repository.requeueFailed();
         await _repository.clearBackoff();
         await _syncPending();
       });

@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import 'package:driver_tracker/features/tracking/domain/entities/geo_point.dart';
-import 'package:driver_tracker/features/tracking/domain/entities/location_access_exception.dart';
-import 'package:driver_tracker/features/tracking/domain/entities/location_source_type.dart';
-import 'package:driver_tracker/features/tracking/domain/repositories/location_source.dart';
-import 'package:driver_tracker/features/tracking/domain/services/tracking_service.dart';
+import 'package:driver_location_tracking/features/tracking/domain/entities/geo_point.dart';
+import 'package:driver_location_tracking/features/tracking/domain/entities/location_access_exception.dart';
+import 'package:driver_location_tracking/features/tracking/domain/entities/location_source_type.dart';
+import 'package:driver_location_tracking/features/tracking/domain/repositories/location_source.dart';
+import 'package:driver_location_tracking/features/tracking/domain/services/tracking_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/test_harness.dart';

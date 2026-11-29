@@ -12,15 +12,12 @@ import '../services/retry_policy.dart';
 /// in parallel. A call made during a run joins it and requests one more pass.
 class SyncPendingLocations {
   SyncPendingLocations({
-    required LocationRepository repository,
+    required this._repository,
     required LocationUploader uploader,
-    required ConnectivityMonitor connectivity,
+    required this._connectivity,
     this.retryPolicy = const RetryPolicy(),
-    Clock clock = systemClock,
-  })  : _repository = repository,
-        _uploader = uploader,
-        _connectivity = connectivity,
-        _clock = clock;
+    this._clock = systemClock,
+  })  : _uploader = uploader;
 
   final LocationRepository _repository;
   final LocationUploader _uploader;

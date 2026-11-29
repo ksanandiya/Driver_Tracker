@@ -1,5 +1,5 @@
-import 'package:driver_tracker/features/tracking/domain/entities/location_record.dart';
-import 'package:driver_tracker/features/tracking/domain/repositories/demo_controls.dart';
+import 'package:driver_location_tracking/features/tracking/domain/entities/location_record.dart';
+import 'package:driver_location_tracking/features/tracking/domain/repositories/demo_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/test_harness.dart';
